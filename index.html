@@ -1,686 +1,192 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kermesocial | Ikemesit Emmanuel Akpan — Video Editor, Motion & Brand Designer</title>
-<meta name="description" content="Ikemesit Emmanuel Akpan (Kermesocial): video editor, motion graphics and brand designer, web developer, social media manager and talent manager.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><title>Kermesocial | Ikemesit Emmanuel Akpan — Video Editor, Motion & Brand Designer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ikemesit Emmanuel Akpan (Kermesocial): video editor, motion graphics and brand designer, web developer, social media manager and talent manager.">
+<link rel="icon" href="images/nav-logo.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;650;700;800&family=Outfit:wght@300;700&family=Inter:wght@400;600&display=swap">
 <style>
-  :root{
-    --bg:#05050d; --bg2:#0b0b1a; --card:rgba(255,255,255,0.04); --line:rgba(255,255,255,0.08);
-    --purple:#7b5cff; --purple2:#a68bff; --glow:rgba(123,92,255,0.45);
-    --text:#f4f3ff; --muted:#9a98b8;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
-  h1,h2,h3,h4,.brand,.btn,nav a{font-family:'Outfit',sans-serif}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3,h4{line-height:1.08;letter-spacing:-.035em;text-wrap:balance;font-weight:800}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid transparent;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:active{transform:scale(.97)}
+.panel{display:none}.panel.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+/* rows that swipe sideways on a phone, and sit side by side on a computer */
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
+@media(max-width:760px){.row{grid-auto-columns:82%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 10px;scroll-padding:0 20px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row>*{scroll-snap-align:start}}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;font-weight:650;background:transparent}
+/* videos */
+.media{position:relative;display:block;overflow:hidden;background:#000}
+.ad .media{aspect-ratio:16/9}.ad img,.ad iframe{width:100%;height:100%;object-fit:cover;border:0;position:absolute;inset:0}
+.play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--play);color:var(--playink)}
+.play svg{width:20px;fill:currentColor;margin-left:3px}
+.fan .media{aspect-ratio:1}.fan video{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.fan .ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.fan .ctl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center}
+.fan .ctl svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fan .snd[aria-pressed=false] .onn,.fan .snd[aria-pressed=true] .off{display:none}
+/* brands */
+.bigb{border:0;padding:0;text-align:left;background:none;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
+.bigb .pic{display:block;width:100%;flex:none;overflow:hidden;aspect-ratio:4/3}.bigb .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.bigb:hover .pic img{transform:scale(1.04)}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.logos button{border:0;height:92px;border-radius:16px;background:#0d0f16;color:#fff;display:grid;place-items:center;padding:14px;overflow:hidden;font-weight:750;line-height:1.15;font-size:15px}
+.logos img{max-height:56px;object-fit:contain}
+.logos .fill{padding:0}.logos .fill img{width:100%;height:100%;max-height:none;object-fit:cover}
+@media(max-width:760px){.logos{grid-template-columns:repeat(3,1fr)}.logos button{height:78px;border-radius:14px;padding:10px}}
+.more{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-top:18px}
+/* pop-ups */
+dialog{border:0;padding:0;margin:auto;width:min(960px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border-radius:26px;background:var(--card);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(8,10,20,.72)}
+dialog .in{padding:26px clamp(18px,4vw,40px) 34px}
+.x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--card);font-size:20px;line-height:1}
+dialog h3{font-size:clamp(28px,5vw,42px);margin-bottom:16px;padding-right:56px}
+dialog h4{font-size:19px;letter-spacing:-.02em;margin:26px 0 8px}
+dialog p{max-width:70ch;color:var(--soft)}
+dialog dl{display:grid;gap:4px}dialog dt{font-weight:700;margin-top:10px}dialog dd{margin:0;color:var(--soft)}
+.glogo{border-radius:18px;width:100%;height:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}.cols i{display:block;height:64px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(120,120,140,.35);margin-bottom:6px}.cols b,.cols small{display:block;font-size:14px;line-height:1.35}.cols small{color:var(--soft)}
+.shots{columns:2;column-gap:12px}.shots figure{margin:0 0 12px;break-inside:avoid}.shots img{border-radius:14px;width:100%;height:auto}.shots figcaption{font-size:14px;color:var(--soft);padding-top:5px}
+@media(max-width:600px){.shots{columns:1}}
+.nextb{margin-top:20px;background:var(--ink);color:var(--card)}
+/* CV builder */
+#cv-builder .fold{display:none}#cv-builder.open .fold{display:block}
+.cvb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+.cvb-form{padding:22px;border-radius:22px;background:var(--card);color:var(--ink);max-height:860px;overflow:auto}
+.cvb-form h4{font-size:18px;letter-spacing:-.02em;margin:22px 0 8px}.cvb-form h4:first-child{margin-top:0}
+.cvb-form label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+.cvb-form input,.cvb-form textarea{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;color:inherit;padding:11px 13px;font:inherit}
+.cvb-form textarea{min-height:80px;resize:vertical}
+.cvb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cvb-entry{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;position:relative}
+.cvb-entry .rm{position:absolute;top:2px;right:4px;width:40px;height:40px;background:none;border:0;font-size:20px}
+.cvb-add{margin-top:10px;background:none;border:1.5px dashed var(--accent);min-height:46px;border-radius:12px;width:100%;font-weight:600}
+.cvb-tpl{display:flex;gap:8px}.cvb-tpl button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:600}.cvb-tpl button.on{background:var(--ink);color:var(--card)}
+.cvb-colors{display:flex;gap:10px;margin-top:12px}.cvb-colors button{width:36px;height:36px;border-radius:50%;border:3px solid var(--card)}.cvb-colors button.on{box-shadow:0 0 0 2px var(--ink)}
+.cvb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.cvb-actions .p{background:var(--accent);color:var(--onaccent)}.cvb-actions .g{background:none;border-color:var(--line)}
+.cvb-note{font-size:14px;color:var(--soft);margin-top:12px}
+.cvb-side{position:sticky;top:90px}.cvb-view{background:rgba(120,125,145,.22);border-radius:18px;padding:14px;overflow:hidden}
+.cvb-scale{transform-origin:top left;width:794px}
+@media(max-width:900px){.cvb-grid{grid-template-columns:minmax(0,1fr)}.cvb-side{position:static}.cvb-form{max-height:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:0}html,body{background:#fff!important}body>*:not(main):not(script),main>*:not(#cv-builder),#cv-builder .head,#cv-builder .cvb-form,#cv-builder .want{display:none!important}
+#cv-builder,#cv-builder .wrap,#cv-builder .box{display:block!important;padding:0!important;margin:0!important;max-width:none!important;border-radius:0!important;background:#fff!important}.cvb-grid{display:block;margin:0}.cvb-side{position:static}.cvb-view{padding:0;background:none;height:auto!important;overflow:visible;border-radius:0}.cvb-scale{transform:none!important;width:210mm}#cvPaper{width:210mm!important;min-height:297mm}}
+#cvPaper{width:794px;min-height:1123px;background:#fff;color:#1c1c28;font-family:'Inter',sans-serif;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#cvPaper h1{font-family:'Outfit',sans-serif;font-size:34px;line-height:1.1;font-weight:700}
+#cvPaper .t{font-size:15px;margin-top:4px}
+#cvPaper .ct{margin-top:10px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px 16px}
+#cvPaper .bd{padding:30px 44px 40px}
+#cvPaper h3{font-family:'Outfit',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:22px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--ac)}
+#cvPaper .it{margin-bottom:12px}
+#cvPaper .it .h{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+#cvPaper .it .h span:last-child{font-weight:400;color:#666;white-space:nowrap}
+#cvPaper .it .s{color:#555}
+#cvPaper ul{margin:4px 0 0 18px}
+#cvPaper .sk{display:flex;flex-wrap:wrap;gap:6px}
+#cvPaper .sk span{border:1px solid var(--ac);border-radius:20px;padding:2px 11px;font-size:12px}
+#cvPaper.modern .hd{background:var(--ac);color:#fff;padding:36px 44px}
+#cvPaper.modern h3{color:var(--ac)}
+#cvPaper.classic{font-family:Georgia,'Times New Roman',serif}
+#cvPaper.classic .hd{padding:36px 44px 0;text-align:center}
+#cvPaper.classic h1,#cvPaper.classic h3{font-family:Georgia,serif}
+#cvPaper.classic .ct{justify-content:center}
+#cvPaper.classic h3{border-bottom:1px solid #222;color:#222}
+#cvPaper.classic .sk span{border:none;padding:0;border-radius:0}
+#cvPaper.classic .sk span:not(:last-child)::after{content:" \00b7";margin-left:6px}
+#cvPaper.minimal .hd{padding:40px 44px 0}
+#cvPaper.minimal h1{font-weight:300;font-size:38px}
+#cvPaper.minimal .t{color:var(--ac)}
+#cvPaper.minimal h3{border-bottom:none;color:var(--ac);font-size:12px}
+#cvPaper.minimal .sk span{border:none;background:#f0eeff;color:#222}
 
-  /* background glow */
-  .orb{position:fixed;border-radius:50%;filter:blur(120px);z-index:-1;opacity:.55;pointer-events:none}
-  .orb.a{width:520px;height:520px;background:#4b2bd6;top:-160px;left:-140px}
-  .orb.b{width:460px;height:460px;background:#2a1a7a;bottom:-180px;right:-120px}
-  .grid-bg{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at top,black 20%,transparent 70%);opacity:.5}
+:root{--bg:#f1f4fb;--ink:#07142e;--soft:#4b5875;--card:#fff;--field:#f6f8fd;--line:#d6ddec;--accent:#1f4fe0;--onaccent:#fff;--focus:#1f4fe0;--play:#d7f64a;--playink:#07142e;--lime:#d7f64a;--font:'Hanken Grotesk',system-ui,sans-serif}
+.info{display:flex;justify-content:space-between;gap:16px;padding:12px 6px;font-size:14px;color:var(--soft)}.info b{color:var(--ink);font-weight:650}.info b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#17a34a;margin-right:8px}
+.hero{position:relative;background:var(--ink);color:#fff;border-radius:34px;display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto 1fr;min-height:640px;overflow:hidden}
+.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:22px 26px 0 34px;z-index:4}
+.top .me{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none}.top .me img{height:30px}
+.hero .txt{padding:34px 20px 40px 40px;align-self:center;z-index:2}
+h1{font-size:clamp(40px,5.5vw,74px);letter-spacing:-.05em;line-height:1}h1 span{display:block;color:var(--lime)}
+.hero p{color:#c3cde4;max-width:48ch;margin:20px 0 26px;font-size:17px}
+.hero figure{margin:18px 18px 18px 0;border-radius:24px;overflow:hidden;position:relative;background:#c0ae9f}.hero figure video{width:100%;height:100%;object-fit:cover;object-position:50% 15%;position:absolute;inset:0}
+.ar{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;margin-right:-13px}.ar svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.main{background:var(--lime);color:var(--ink)}.main:hover{background:#c8ea2c}
+.ghost{border-color:rgba(255,255,255,.35);color:#fff}.ghost:hover{background:rgba(255,255,255,.1)}
+.quiet{background:#fff;border-color:var(--line);color:var(--ink)}.quiet:hover{border-color:var(--accent)}
+.go,.acts{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:72px 0 0}h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.045em}
+.sech{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.tabs{background:#fff;padding:5px;border-radius:99px;border:1px solid var(--line);max-width:100%}.tabs .on{background:var(--accent);color:#fff}
+.card{border-radius:24px;overflow:hidden;background:#fff}.cap{display:block;padding:16px 20px 20px}.cap h3,.cap strong{display:block;font-size:20px;letter-spacing:-.03em;font-weight:800;line-height:1.2}.cap p,.cap>span{color:var(--soft)}
+.more>p{color:var(--soft)}
+.tiles{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-top:72px}.tile{border-radius:26px;padding:24px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;align-items:flex-start}
+.tile h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.045em}.tile p{max-width:36ch}
+.t1{background:var(--accent);color:#fff}.t1 h3{font-size:clamp(44px,5.4vw,76px)}.t2{background:var(--ink);color:#fff}.t2 p{color:#c3cde4}.t3{background:var(--lime)}.t3 .btn{background:var(--ink);color:#fff}
+.svc{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:12px}.svc:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}.svc h3{font-size:28px}.svc p{color:var(--soft)}.svc:first-child p{color:#c3cde4}.svc ul{list-style:none;padding:0;margin:6px 0 auto;font-weight:600}.svc li{padding:9px 0;border-top:1px solid var(--line)}.svc:first-child li{border-color:rgba(255,255,255,.16)}.svc .btn{margin-top:8px}.svc:first-child .btn{background:var(--lime);border-color:var(--lime)}
+.ab{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px 56px}.ab .l p{color:var(--soft);margin-top:16px}.ab .acts{margin-top:22px}.blue{background:var(--accent);color:#fff}
+.job{padding:20px 0;border-bottom:1px solid var(--line)}.job:first-child{padding-top:4px}.job h3{font-size:22px}.when{color:var(--accent);font-weight:650;margin:3px 0 6px}.job p:last-child{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips span,.chips button{padding:0 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:15px}.chips button{min-height:44px}.chips button:hover{border-color:var(--accent)}
+#cv-builder .box{background:#dfe7fb;border-radius:30px;padding:30px}#cv-builder .head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}#cv-builder h2{font-size:clamp(28px,3.4vw,40px)}#cv-builder .head p{color:var(--soft);max-width:56ch;margin-top:8px}#cv-builder .head .btn{background:var(--ink);color:#fff}
+.end{background:var(--ink);color:#fff;border-radius:34px;padding:clamp(30px,6vw,72px);margin-bottom:24px}.end h2{font-size:clamp(38px,6.6vw,86px);max-width:11ch}.end p{color:#c3cde4;margin:16px 0 24px}.end .soc{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}.soc a{padding:10px 0;text-decoration:none;font-weight:600}.soc a:hover{color:var(--lime)}.end small{display:block;margin-top:14px;color:#9fabc7;font-size:14px}
+.bar{display:flex;gap:2px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px}.bar a{padding:9px 17px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}.bar a:hover{background:rgba(255,255,255,.12)}
+.bar.phone{display:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;grid-template-rows:auto auto auto;min-height:0}.hero figure{margin:4px 14px 0;aspect-ratio:1/1;grid-row:2}.hero .txt{padding:24px 24px 30px}.top{padding:18px 16px 12px 22px}.top .bar{display:none}
+.tiles{grid-template-columns:1fr 1fr;gap:12px;margin-top:52px}.t1{grid-column:1/-1;min-height:170px!important}.tile{padding:20px;min-height:210px;border-radius:22px}.tile .btn{padding:0 16px}.tile h3{font-size:25px}.ab{grid-template-columns:1fr}section{padding-top:56px}
+.bar.phone{display:flex;position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;justify-content:space-between;box-shadow:0 10px 30px rgba(7,20,46,.35)}.bar.phone a{padding:11px 0;flex:1;text-align:center;font-size:14px}.bar.phone .on{background:var(--lime);color:var(--ink)}.end{margin-bottom:92px}.wrap{padding:0 14px}.row{margin:0 -14px;padding:2px 14px 10px;scroll-padding:0 14px}.info{justify-content:center;padding:10px 0}.info span{display:none}.t1 h3{font-size:52px!important}#cv-builder .box{padding:24px 20px;border-radius:26px}}
 
-  /* nav */
-  header{position:sticky;top:0;z-index:50;background:rgba(5,5,13,0.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .brand{font-weight:700;font-size:1.35rem;letter-spacing:.3px}
-  .brand span{color:var(--purple2)}
-  nav{display:flex;gap:30px}
-  nav a{font-size:.95rem;color:var(--muted);transition:.2s}
-  nav a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;border:none}
-  .btn-primary{background:var(--purple);color:#fff;box-shadow:0 0 28px var(--glow)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 42px var(--glow)}
-  .btn-ghost{border:1.5px solid var(--purple);color:var(--text);background:transparent}
-  .btn-ghost:hover{background:rgba(123,92,255,.15)}
-  .menu-btn{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
-
-  /* hero */
-  .hero{padding:110px 0 90px;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
-  .pill{display:inline-block;padding:7px 16px;border:1px solid var(--purple);border-radius:40px;font-size:.85rem;color:var(--purple2);margin-bottom:22px;background:rgba(123,92,255,.08)}
-  .hero h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;font-weight:700;margin-bottom:22px}
-  .hero h1 .grad{background:linear-gradient(90deg,#fff,var(--purple2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:1.08rem;max-width:560px;margin-bottom:34px}
-  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-card{position:relative;aspect-ratio:4/5;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(123,92,255,.25),rgba(11,11,26,.9));box-shadow:0 0 70px rgba(123,92,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center}
-  .hero-card img{width:100%;height:100%;object-fit:cover}
-  .hero-card .ph{color:var(--muted);text-align:center;font-size:.9rem;padding:20px}
-  .float-tag{position:absolute;padding:10px 16px;border-radius:12px;background:rgba(10,10,24,.85);border:1px solid var(--line);backdrop-filter:blur(8px);font-family:'Outfit';font-weight:600;font-size:.9rem}
-  .float-tag.t1{top:22px;left:-18px}
-  .float-tag.t2{bottom:28px;right:-18px}
-  .float-tag small{display:block;color:var(--muted);font-weight:400;font-family:'Inter';font-size:.75rem}
-
-  /* sections */
-  section{padding:90px 0}
-  .sec-head{text-align:center;max-width:680px;margin:0 auto 54px}
-  .sec-head .eyebrow{color:var(--purple2);font-size:.85rem;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px;font-weight:500}
-  .sec-head h2{font-size:clamp(1.9rem,3.5vw,2.7rem);font-weight:700;line-height:1.15}
-  .sec-head p{color:var(--muted);margin-top:14px}
-
-  .glass{background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(10px);transition:.3s}
-  .glass:hover{border-color:rgba(123,92,255,.5);box-shadow:0 0 36px rgba(123,92,255,.18);transform:translateY(-4px)}
-
-  /* services */
-  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-  .svc{padding:32px 28px}
-  .svc .icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:rgba(123,92,255,.15);border:1px solid rgba(123,92,255,.35);margin-bottom:20px}
-  .svc h3{font-size:1.2rem;margin-bottom:10px}
-  .svc p{color:var(--muted);font-size:.93rem}
-  .svc ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-  .svc li{font-size:.78rem;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.05);color:#cfcde6}
-
-  /* work tabs */
-  .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:40px}
-  .tab{padding:10px 20px;border-radius:30px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:'Outfit';font-weight:500;cursor:pointer;transition:.2s}
-  .tab.active,.tab:hover{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 0 22px var(--glow)}
-  .panel{display:none}
-  .panel.active{display:block}
-  .work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
-  .work{overflow:hidden}
-  .work .media{aspect-ratio:16/9;background:linear-gradient(135deg,#1a1240,#0b0b1a);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;text-align:center;padding:16px}
-  .work .media iframe{width:100%;height:100%;border:0}
-  .work .info{padding:20px 22px}
-  .work .tag{font-size:.72rem;color:var(--purple2);text-transform:uppercase;letter-spacing:1.5px}
-  .work h4{font-size:1.1rem;margin:6px 0}
-  .work p{color:var(--muted);font-size:.9rem}
-  .fan-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:52px 0 22px}
-  .fan-head h3{font-size:1.5rem;margin:0 0 4px}
-  .fan-head p{color:var(--muted);font-size:.95rem;margin:0}
-  .tab[hidden],.work-grid[hidden]{display:none}
-  .work-grid[hidden]+.fan-head{margin-top:0}
-  .ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-  .ad .media{position:relative;padding:0;overflow:hidden;background:#000}
-  .ad .media button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:#fff;cursor:pointer}
-  .ad img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-  .ad .play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(20,18,44,.78);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;transition:.25s}
-  .ad .play svg{width:23px;height:23px;margin-left:4px;fill:#fff}
-  .ad button:hover img{transform:scale(1.04)}
-  .ad button:hover .play{background:var(--purple)}
-  .ad button:focus-visible{outline:3px solid var(--purple2);outline-offset:-3px}
-  .ad iframe{position:absolute;inset:0}
-  @media(max-width:760px){.ad-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
-  .fan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-  .fan{position:relative;aspect-ratio:1;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#000}
-  .fan video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
-  .fan:fullscreen{border:0;border-radius:0}
-  .fan .ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
-  .fan .ctl button{width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(20,18,44,.8);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
-  .fan .ctl button:hover,.fan .snd[aria-pressed=true]{background:var(--purple)}
-  .fan .ctl button:focus-visible{outline:3px solid var(--purple2);outline-offset:2px}
-  .fan .ctl svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .fan .snd .on,.fan .snd[aria-pressed=true] .off{display:none}
-  .fan .snd[aria-pressed=true] .on{display:inline}
-  @media(max-width:760px){
-    .fan-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 8px;scroll-padding:0 24px;scrollbar-width:none}
-    .fan-grid::-webkit-scrollbar{display:none}
-    .fan{flex:0 0 84%;scroll-snap-align:start}
-    .fan .ctl{right:8px;bottom:8px}
-    .fan .ctl button{width:40px;height:40px}
-  }
-
-  /* brands strip */
-  .brands{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:50px}
-  .brand-chip{padding:14px 26px;border-radius:12px;font-family:'Outfit';font-weight:600;color:#d9d6ff}
-
-  /* about */
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
-  .about p{color:var(--muted);margin-bottom:16px}
-  .about h2{font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.15;margin-bottom:20px}
-  .skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .skill{padding:18px 20px}
-  .skill h4{font-size:1rem}
-  .skill span{color:var(--muted);font-size:.85rem}
-  .cv-box{margin-top:26px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-  /* contact */
-  .contact{text-align:center;padding:70px 30px;border-radius:24px;background:radial-gradient(circle at top,rgba(123,92,255,.35),rgba(11,11,26,.95) 70%);border:1px solid rgba(123,92,255,.35)}
-  .contact h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
-  .contact p{color:var(--muted);max-width:520px;margin:0 auto 30px}
-  .contact .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .socials{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
-  .socials a{padding:8px 16px;border:1px solid var(--line);border-radius:30px;font-size:.85rem;color:var(--muted);transition:.2s}
-  .socials a:hover{color:#fff;border-color:var(--purple)}
-
-  footer{text-align:center;padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:60px}
-
-  /* floating whatsapp */
-  .wa-float{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.45);z-index:60;font-size:1.6rem}
-
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.show{opacity:1;transform:none}
-
-
-  .brand-chip{cursor:pointer;border:1px solid var(--line);font-size:.95rem}
-  .brand-chip.case::after{content:" ↗";color:var(--purple2)}
-  .modal{position:fixed;inset:0;background:rgba(3,3,10,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-  .modal.open{display:flex}
-  .modal-box{max-width:560px;width:100%;padding:34px 30px;position:relative;background:rgba(14,12,32,.95)}
-  .modal-box:hover{transform:none}
-  .modal-box .tag{font-size:.75rem;color:var(--purple2);text-transform:uppercase;letter-spacing:1.5px}
-  .modal-box h3{font-family:Outfit;font-size:1.6rem;margin:6px 0 16px}
-  .modal-box p{color:var(--muted);margin-bottom:12px}
-  .modal-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:.92rem}
-  .modal-box dt{color:#cfcde6;font-weight:600}
-  .modal-box dd{color:var(--muted)}
-  .modal-x{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
-
-  .logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-  .logo-card{text-align:left;cursor:pointer;overflow:hidden;color:inherit;font:inherit;padding:0}
-  .logo-face{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(123,92,255,.18),rgba(11,11,26,.9));padding:34px}
-  .logo-face img{max-width:100%;max-height:100%;object-fit:contain}
-  .logo-ph{font-family:Outfit;font-weight:700;font-size:1.3rem;color:#d9d6ff;text-align:center}
-  .logo-card .info{padding:16px 18px}
-  .logo-card .open{font-size:.82rem;color:var(--purple2)}
-
-  /* brand gallery */
-  .modal-box{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a2f7a transparent;overscroll-behavior:contain}
-  .modal-box.wide{max-width:1000px;padding:34px 38px}
-  .modal-box .modal-x{position:sticky;top:0;right:0;float:right;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(14,12,32,.9);border:1px solid var(--line);line-height:1}
-  .modal-box .modal-x:hover{color:#fff;border-color:var(--purple)}
-  .modal-box.wide h3{font-size:clamp(1.6rem,3.5vw,2.3rem);line-height:1.15}
-  .g-logo{border-radius:16px;overflow:hidden;border:1px solid var(--line);clear:both}
-  .g-logo img{display:block;width:100%;height:auto}
-  .g-logo.plain{height:300px;display:flex;align-items:center;justify-content:center;padding:30px;background:radial-gradient(circle,rgba(123,92,255,.18),rgba(11,11,26,.9))}
-  .g-logo.plain img{width:auto;max-width:100%;max-height:100%}
-  .g-logo.plain img[hidden],.g-pack[hidden]{display:none}
-  .modal-box .g-sec{padding:0;margin-top:30px}
-  .g-sec h4{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--purple2);font-weight:500;margin-bottom:10px}
-  .modal-box .g-sec p{margin:0;max-width:74ch}
-  .g-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
-  .g-col i{display:block;height:84px;border-radius:12px;border:1px solid rgba(255,255,255,.16);margin-bottom:8px}
-  .g-col b{display:block;font-weight:500;font-size:.9rem}
-  .g-col small{color:var(--muted)}
-  .modal-box .g-font{margin-top:16px}
-  .g-font b{font-family:'Outfit';font-size:1.5rem;color:var(--text);margin-right:8px}
-  .g-grid{columns:2;column-gap:14px}
-  .g-shot{display:block;width:100%;padding:0;margin:0 0 14px;break-inside:avoid;position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);cursor:zoom-in;font:inherit;color:#fff;transition:border-color .25s,box-shadow .25s}
-  .g-shot:hover,.g-shot:focus-visible{border-color:var(--purple);box-shadow:0 0 26px rgba(123,92,255,.3)}
-  .g-shot img{display:block;width:100%;height:auto}
-  .g-shot span{position:absolute;left:10px;bottom:10px;padding:4px 12px;border-radius:20px;background:rgba(5,5,13,.78);font-size:.78rem}
-  .g-end{margin-top:26px;text-align:center}
-  .lb{position:fixed;inset:0;z-index:120;background:rgba(3,3,10,.94);display:none;align-items:center;justify-content:center;gap:14px;padding:56px 20px}
-  .lb.open{display:flex}
-  .lb img{max-width:min(1200px,calc(100vw - 170px));max-height:100%;border-radius:10px;object-fit:contain}
-  .lb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:.88rem;color:#cfcde6}
-  .lb button{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,18,44,.9);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
-  .lb button:hover{border-color:var(--purple)}
-  .lb .lb-x{position:absolute;top:12px;right:16px;width:40px;height:40px;font-size:1rem;z-index:1}
-  @media(max-width:640px){
-    .modal{padding:10px}
-    .modal-box.wide{padding:22px 18px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
-    .g-grid{columns:1}.g-logo.plain{height:220px}
-    .lb{padding:60px 10px 90px}.lb img{max-width:100%}
-    .lb .lb-nav{position:absolute;bottom:40px;left:calc(50% - 56px)}.lb #lb-next{left:calc(50% + 10px)}
-  }
-  @media(max-width:900px){
-    .hero,.about{grid-template-columns:1fr}
-    .hero{padding:60px 24px 90px}
-    .hero-card{max-width:420px;margin:0 auto;width:100%}
-    nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
-    nav.open{display:flex}
-    .menu-btn{display:block}
-    .nav .btn{display:none}
-    .float-tag.t1{left:10px}.float-tag.t2{right:10px}
-    .skills{grid-template-columns:1fr}
-  }
-
-  /* CV builder */
-  .cvb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-  .cvb-form{padding:24px;max-height:880px;overflow:auto;scrollbar-width:thin;scrollbar-color:#3a2f7a transparent}
-  .cvb-form h4{font-size:.95rem;margin:20px 0 10px;color:var(--purple2);letter-spacing:.5px}
-  .cvb-form h4:first-child{margin-top:0}
-  .cvb-form label{display:block;font-size:.78rem;color:var(--muted);margin:10px 0 4px}
-  .cvb-form input,.cvb-form textarea,.cvb-form select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;font:inherit;font-size:.9rem}
-  .cvb-form input:focus,.cvb-form textarea:focus,.cvb-form select:focus{outline:none;border-color:var(--purple)}
-  .cvb-form select option{background:#0b0b1a}
-  .cvb-form textarea{min-height:70px;resize:vertical}
-  .cvb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .cvb-entry{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:rgba(255,255,255,.02);position:relative}
-  .cvb-entry .rm{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem}
-  .cvb-entry .rm:hover{color:#ff7a8a}
-  .cvb-add{margin-top:10px;background:none;border:1.5px dashed var(--purple);color:var(--purple2);padding:9px 14px;border-radius:10px;cursor:pointer;font:inherit;font-size:.88rem;width:100%}
-  .cvb-add:hover{background:rgba(123,92,255,.12)}
-  .cvb-tpl{display:flex;gap:8px;flex-wrap:wrap}
-  .cvb-tpl button{flex:1;min-width:90px;padding:9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font:inherit;font-size:.88rem}
-  .cvb-tpl button.on{border-color:var(--purple);background:rgba(123,92,255,.2);box-shadow:0 0 18px var(--glow)}
-  .cvb-colors{display:flex;gap:10px;margin-top:6px}
-  .cvb-colors button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
-  .cvb-colors button.on{border-color:#fff}
-  .cvb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .cvb-side{position:sticky;top:90px}
-  .cvb-view{background:#1a1a2e;border-radius:14px;padding:14px;overflow:hidden}
-  .cvb-scale{transform-origin:top left;width:794px}
-  #cvPaper{width:794px;min-height:1123px;background:#fff;color:#1c1c28;font-family:'Inter',sans-serif;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #cvPaper h1{font-family:'Outfit',sans-serif;font-size:34px;line-height:1.1;font-weight:700}
-  #cvPaper .t{font-size:15px;margin-top:4px}
-  #cvPaper .ct{margin-top:10px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px 16px}
-  #cvPaper .bd{padding:30px 44px 40px}
-  #cvPaper h3{font-family:'Outfit',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:22px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--ac)}
-  #cvPaper .it{margin-bottom:12px}
-  #cvPaper .it .h{display:flex;justify-content:space-between;gap:10px;font-weight:600}
-  #cvPaper .it .h span:last-child{font-weight:400;color:#666;white-space:nowrap}
-  #cvPaper .it .s{color:#555}
-  #cvPaper ul{margin:4px 0 0 18px}
-  #cvPaper .sk{display:flex;flex-wrap:wrap;gap:6px}
-  #cvPaper .sk span{border:1px solid var(--ac);border-radius:20px;padding:2px 11px;font-size:12px}
-  #cvPaper.modern .hd{background:var(--ac);color:#fff;padding:36px 44px}
-  #cvPaper.modern h3{color:var(--ac)}
-  #cvPaper.classic{font-family:Georgia,'Times New Roman',serif}
-  #cvPaper.classic .hd{padding:36px 44px 0;text-align:center}
-  #cvPaper.classic h1,#cvPaper.classic h3{font-family:Georgia,serif}
-  #cvPaper.classic .ct{justify-content:center}
-  #cvPaper.classic h3{border-bottom:1px solid #222;color:#222}
-  #cvPaper.classic .sk span{border:none;padding:0;border-radius:0}
-  #cvPaper.classic .sk span:not(:last-child)::after{content:" \00b7";margin-left:6px}
-  #cvPaper.minimal .hd{padding:40px 44px 0}
-  #cvPaper.minimal h1{font-weight:300;font-size:38px}
-  #cvPaper.minimal .t{color:var(--ac)}
-  #cvPaper.minimal h3{border-bottom:none;color:var(--ac);font-size:12px}
-  #cvPaper.minimal .sk span{border:none;background:#f0eeff;color:#222}
-  .cvb-note{color:var(--muted);font-size:.8rem;margin-top:12px}
-  @media(max-width:900px){.cvb-grid{grid-template-columns:minmax(0,1fr)}.cvb-side{position:static}.cvb-form{max-height:none}}
-  @media print{
-    @page{size:A4;margin:0}
-    html,body{background:#fff!important;height:auto!important;overflow:visible!important}
-    body>*:not(main):not(script),main>*:not(#cv-builder){display:none!important}
-    #cv-builder{display:block!important;padding:0!important}
-    #cv-builder .wrap{max-width:none;padding:0}
-    #cv-builder .sec-head,#cv-builder .cvb-form,#cv-builder .cvb-side>.glass{display:none!important}
-    #cv-builder .cvb-grid{display:block;opacity:1!important;transform:none!important}
-    .cvb-side{position:static}
-    .cvb-view{padding:0;background:none;height:auto!important;overflow:visible}
-    .cvb-scale{transform:none!important;width:210mm}
-    #cvPaper{width:210mm;min-height:297mm}
-  }
-
-  .about{margin-bottom:56px}
-  .skills{grid-template-columns:repeat(3,1fr)}
-  .facts{padding:26px}
-  .facts h4{font-size:1.05rem;margin-bottom:12px;color:var(--purple2)}
-  .facts dl{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;font-size:.92rem}
-  .facts dt{color:var(--muted)}
-  .facts a{color:var(--purple2)}
-  .exp-head{margin:0 0 20px}
-  .exp-head .eyebrow{color:var(--purple2);font-size:.8rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:500}
-  .exp-head h3{font-size:1.5rem;margin-top:4px}
-  .timeline{display:grid;gap:14px;margin-bottom:56px}
-  .tl-item{padding:22px 26px}
-  .tl-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-  .tl-top h4{font-size:1.1rem}
-  .tl-date{color:var(--purple2);font-size:.85rem;font-weight:500}
-  .tl-org{color:var(--muted);margin:2px 0 8px}
-  .tl-item ul{margin-left:18px;color:var(--muted);font-size:.93rem}
-  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:56px}
-  .tools span{border:1px solid var(--line);background:var(--card);padding:8px 18px;border-radius:999px;font-size:.9rem}
-  @media(max-width:900px){.skills{grid-template-columns:1fr 1fr}.facts dl{grid-template-columns:84px 1fr}}
-  @media(max-width:560px){.skills{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="grid-bg"></div>
-<div class="orb a"></div><div class="orb b"></div>
-
-<header>
-  <div class="wrap nav">
-    <a href="#home" class="brand"><img src="images/nav-logo.webp" alt="" style="height:30px;vertical-align:middle;margin-right:10px">Kerme<span>social</span></a>
-    <nav id="nav">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#cv-builder">CV Builder</a><a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a href="#contact" class="btn btn-ghost">Hire Me</a>
-    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
-  </div>
-</header>
-
-<main id="home">
-  <!-- HERO -->
-  <div class="wrap hero">
-    <div class="reveal">
-      <span class="pill">● Available for remote work</span>
-      <h1>Hi, I'm Kerme.<br><span class="grad">I make brands look and feel premium.</span></h1>
-      <p>Video editor, motion graphics and brand designer, AI video creator, web developer and social media manager. I help creators, businesses and artists stand out with visuals people stop scrolling for.</p>
-      <div class="actions">
-        <a href="#work" class="btn btn-primary">See my work →</a>
-        <a href="#contact" class="btn btn-ghost">Let's talk</a>
-      </div>
-    </div>
-    <div class="reveal" style="position:relative">
-      <div class="hero-card">
-        <video src="hero.mp4" poster="images/hero-poster.webp" autoplay muted loop playsinline aria-label="Ikemesit Emmanuel Akpan (Kerme)" style="width:100%;height:100%;object-fit:cover"></video>
-      </div>
-      <div class="float-tag t1">🎬 Video &amp; Motion<small>Edits, ads, explainers</small></div>
-      <div class="float-tag t2">🎨 Brand Design<small>Logos to full identities</small></div>
-    </div>
-  </div>
-
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">What I do</div>
-        <h2>One creative partner for your whole brand</h2>
-        <p>From the first logo to the video that goes viral, and the person managing it all.</p>
-      </div>
-      <div class="services">
-        <div class="glass svc reveal"><div class="icon">🎬</div><h3>Video Editing</h3><p>Short-form and long-form edits that keep people watching.</p><ul><li>Reels &amp; TikTok</li><li>YouTube</li><li>UGC ads</li><li>Podcasts</li><li>Clipping</li><li>Sports edits</li><li>Movie &amp; fan edits</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">✨</div><h3>Motion Graphics</h3><p>Premium animated explainers, ads and product videos.</p><ul><li>Explainers</li><li>Brand ads</li><li>Animated captions</li><li>Logo animation</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">🎨</div><h3>Graphic Design &amp; Branding</h3><p>Brand identities and graphics that look like they cost more.</p><ul><li>Logos</li><li>Brand identity</li><li>Social graphics</li><li>Thumbnails</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">📱</div><h3>UI/UX &amp; Product Design</h3><p>Clean, usable interfaces for apps and websites.</p><ul><li>App UI</li><li>Web UI</li><li>Product design</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">💻</div><h3>Web Development</h3><p>Fast, modern websites and landing pages.</p><ul><li>Portfolios</li><li>Landing pages</li><li>Business sites</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">📈</div><h3>Social Media Management</h3><p>Strategy, content and posting that grows real audiences.</p><ul><li>Strategy</li><li>Content calendars</li><li>Community</li><li>Posting</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">🎥</div><h3>Content Creation</h3><p>Content for brands and businesses, from idea to final cut.</p><ul><li>Brand content</li><li>Talking-head</li><li>Tutorials</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">🎤</div><h3>Talent Management</h3><p>Managing artists, musicians and creators so they can focus on their craft.</p><ul><li>Artists</li><li>Musicians</li><li>Creators</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">🤖</div><h3>AI Video &amp; Ads</h3><p>High-converting ad videos and long-form content made with the latest AI video tools.</p><ul><li>AI ad videos</li><li>Long-form AI video</li><li>Product ads</li><li>AI visuals</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">⚙️</div><h3>AI Automation</h3><p>Workflows that save businesses hours: content, outreach and admin, done by AI.</p><ul><li>Workflow automation</li><li>AI agents</li><li>Content pipelines</li></ul></div>
-        <div class="glass svc reveal"><div class="icon">📸</div><h3>Photography &amp; Shoots</h3><p>Photo and video coverage that captures the moment beautifully.</p><ul><li>Weddings</li><li>Birthdays</li><li>Events</li><li>Model shoots</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Selected work</div>
-        <h2>Proof, not promises</h2>
-      </div>
-      <div class="tabs reveal">
-        <!-- Web and Social tabs are hidden until they have real work. To show one, delete the word hidden on its button. -->
-        <button class="tab active" data-tab="video">Video &amp; Motion</button>
-        <button class="tab" data-tab="brand">Branding &amp; Design</button>
-        <button class="tab" data-tab="web" hidden>Web &amp; UI/UX</button>
-        <button class="tab" data-tab="social" hidden>Social Media</button>
-      </div>
-
-      <div class="panel active" id="video">
-        <!-- Hidden until the videos are ready. To show these 3 boxes, delete the word hidden below. -->
-        <div class="work-grid" hidden>
-          <!-- To embed a YouTube video, replace the .media div content with:
-               <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> -->
-          <div class="glass work"><div class="media">Video embed goes here</div><div class="info"><div class="tag">Motion Graphics · Ad</div><h4>Xervices Ad</h4><p>3D animation and motion graphics ad for a home services app.</p></div></div>
-          <div class="glass work"><div class="media">Video embed goes here</div><div class="info"><div class="tag">Explainer</div><h4>Xervices: How It Works</h4><p>Explainer walking customers through booking a service.</p></div></div>
-          <div class="glass work"><div class="media">Video embed goes here</div><div class="info"><div class="tag">Documentary</div><h4>Aura Documentaries</h4><p>Cinematic history storytelling for YouTube.</p></div></div>
-        </div>
-        <div class="fan-head"><div><h3>AI Ads</h3><p>AI video ads made for Xervices, a home services app</p></div><a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLISDQN4WI8AM" target="_blank" rel="noopener">Watch all ads</a></div>
-        <div class="ad-grid">
-          <div class="glass work ad" data-yt="pdztL0oGQFg"><div class="media"><button type="button" aria-label="Play Plumbing AI ad"><img src="images/ai-ads/plumbing.webp" width="1120" height="630" loading="lazy" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><div class="info"><div class="tag">AI Ad · Xervices</div><h4>Plumbing</h4></div></div>
-          <div class="glass work ad" data-yt="Hur_1WImiQk"><div class="media"><button type="button" aria-label="Play Make-up Artist AI ad"><img src="images/ai-ads/makeup-artist.webp" width="1120" height="630" loading="lazy" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><div class="info"><div class="tag">AI Ad · Xervices</div><h4>Make-up Artist</h4></div></div>
-          <div class="glass work ad" data-yt="bhtQWMSIQlk"><div class="media"><button type="button" aria-label="Play Electrician AI ad"><img src="images/ai-ads/electrician.webp" width="1120" height="630" loading="lazy" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><div class="info"><div class="tag">AI Ad · Xervices</div><h4>Electrician</h4></div></div>
-          <div class="glass work ad" data-yt="B7Qcx9SUvAU"><div class="media"><button type="button" aria-label="Play Technician AI ad"><img src="images/ai-ads/technician.webp" width="1120" height="630" loading="lazy" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><div class="info"><div class="tag">AI Ad · Xervices</div><h4>Technician</h4></div></div>
-        </div>
-        <div class="fan-head" id="fan-edits"><div><h3>Fan Edits</h3><p>Character and player edits synced to phonk</p></div></div>
-        <div class="fan-grid">
-          <div class="fan"><video data-src="videos/fan-edits/1.mp4" data-poster="videos/fan-edits/1.webp" width="1440" height="1080" muted loop playsinline preload="none" aria-label="Fan edit 1"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 1" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 1" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-          <div class="fan"><video data-src="videos/fan-edits/2.mp4" data-poster="videos/fan-edits/2.webp" width="1080" height="1080" muted loop playsinline preload="none" aria-label="Fan edit 2"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 2" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 2" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-          <div class="fan"><video data-src="videos/fan-edits/3.mp4" data-poster="videos/fan-edits/3.webp" width="1080" height="1300" muted loop playsinline preload="none" aria-label="Fan edit 3"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 3" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 3" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-          <div class="fan"><video data-src="videos/fan-edits/4.mp4" data-poster="videos/fan-edits/4.webp" width="1080" height="1300" muted loop playsinline preload="none" aria-label="Fan edit 4"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 4" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 4" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-          <div class="fan"><video data-src="videos/fan-edits/5.mp4" data-poster="videos/fan-edits/5.webp" width="1440" height="1080" muted loop playsinline preload="none" aria-label="Fan edit 5"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 5" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 5" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-          <div class="fan"><video data-src="videos/fan-edits/6.mp4" data-poster="videos/fan-edits/6.webp" width="1080" height="1080" muted loop playsinline preload="none" aria-label="Fan edit 6"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 6" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 6" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-          <div class="fan"><video data-src="videos/fan-edits/7.mp4" data-poster="videos/fan-edits/7.webp" width="1080" height="1080" muted loop playsinline preload="none" aria-label="Fan edit 7"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 7" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 7" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-          <div class="fan"><video data-src="videos/fan-edits/8.mp4" data-poster="videos/fan-edits/8.webp" width="1080" height="1080" muted loop playsinline preload="none" aria-label="Fan edit 8"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 8" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 8" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-          <div class="fan"><video data-src="videos/fan-edits/9.mp4" data-poster="videos/fan-edits/9.webp" width="1080" height="1302" muted loop playsinline preload="none" aria-label="Fan edit 9"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on, fan edit 9" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 9" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-        </div>
-      </div>
-
-      <div class="panel" id="brand">
-        <div class="logo-grid">
-          <button class="glass logo-card bcase" data-brand="kemesocial"><div class="logo-face"><img loading="lazy" src="brand-images/kemesocial/card.webp" alt="Kerme Social logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-ph',textContent:'Kerme Social'}))"></div><div class="info"><div class="tag">Branding</div><h4>Kerme Social</h4><span class="open">View brand ↗</span></div></button>
-          <button class="glass logo-card bcase" data-brand="arcbase"><div class="logo-face"><img loading="lazy" src="brand-images/arcbase/card.webp" alt="ArcBase Infinity Reality logo"></div><div class="info"><div class="tag">Branding</div><h4>ArcBase Infinity Reality</h4><span class="open">View brand ↗</span></div></button>
-          <button class="glass logo-card bcase" data-brand="beyon"><div class="logo-face" style="padding:0"><img loading="lazy" src="brand-images/beyon/card.webp" alt="BeyON logo" style="width:100%;height:100%;object-fit:cover"></div><div class="info"><div class="tag">Branding</div><h4>BeyON · Beyond Oil Nigeria</h4><span class="open">View brand ↗</span></div></button>
-          <button class="glass logo-card bcase" data-brand="fudsure"><div class="logo-face" style="padding:0"><img loading="lazy" src="brand-images/fudsure/card.webp" alt="Fud Sure logo" style="width:100%;height:100%;object-fit:cover"></div><div class="info"><div class="tag">Branding</div><h4>Fud Sure</h4><span class="open">View brand ↗</span></div></button>
-          <button class="glass logo-card bcase" data-brand="orca"><div class="logo-face" style="padding:0"><img loading="lazy" src="brand-images/orca/card.webp" alt="ORCA logo" style="width:100%;height:100%;object-fit:cover"></div><div class="info"><div class="tag">Branding</div><h4>ORCA</h4><span class="open">View brand ↗</span></div></button>
-          <button class="glass logo-card bcase" data-brand="oasis"><div class="logo-face" style="padding:0"><img loading="lazy" src="brand-images/oasis/card.webp" alt="Oasis Place logo" style="width:100%;height:100%;object-fit:cover"></div><div class="info"><div class="tag">Branding</div><h4>Oasis Place</h4><span class="open">View brand ↗</span></div></button>
-          <button class="glass logo-card bcase" data-brand="xervices"><div class="logo-face"><img loading="lazy" src="brand-images/xervices/card.webp" alt="Xervices Technologies logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-ph',textContent:'Xervices Technologies'}))"></div><div class="info"><div class="tag">Branding</div><h4>Xervices Technologies</h4><span class="open">View brand ↗</span></div></button>
-          <button class="glass logo-card bcase" data-brand="sirevant"><div class="logo-face"><span class="logo-ph">Sirevant Services</span><img src="logos/sirevant.png" alt="Sirevant Services logo" hidden onload="this.previousElementSibling.remove();this.hidden=false" onerror="this.remove()"></div><div class="info"><div class="tag">Branding</div><h4>Sirevant Services</h4><span class="open">View brand ↗</span></div></button>
-          <button class="glass logo-card bcase" data-brand="zerocode"><div class="logo-face"><img loading="lazy" src="brand-images/zerocode/card.webp" alt="Zero Code logo"></div><div class="info"><div class="tag">Branding</div><h4>Zero Code</h4><span class="open">View brand ↗</span></div></button>
-        </div>
-      </div>
-
-      <div class="panel" id="web">
-        <div class="work-grid">
-          <div class="glass work"><div class="media">Screenshot goes here</div><div class="info"><div class="tag">Website</div><h4>Kermesocial.github.io</h4><p>This site: designed and built by me.</p></div></div>
-          <div class="glass work"><div class="media">Screenshot goes here</div><div class="info"><div class="tag">UI/UX</div><h4>UI/UX Project</h4><p>Add a short description.</p></div></div>
-        </div>
-      </div>
-
-      <div class="panel" id="social">
-        <div class="work-grid">
-          <div class="glass work"><div class="media">Screenshot or results go here</div><div class="info"><div class="tag">Social Media</div><h4>Xervices Social</h4><p>Premium content strategy, motion graphics and community growth.</p></div></div>
-          <div class="glass work"><div class="media">Screenshot or results go here</div><div class="info"><div class="tag">Content Creator</div><h4>Kermesocial</h4><p>My own brand: video editing tutorials and creator content.</p></div></div>
-        </div>
-      </div>
-
-      <div class="brands reveal">
-        <button class="glass brand-chip case" data-case="xervices">Xervices</button>
-        <button class="glass brand-chip case" data-case="sirevant">Sirevant Services</button>
-        <button class="glass brand-chip case" data-case="zerocode">Zero Code</button>
-        <button class="glass brand-chip case" data-case="kemesocial">Kerme Social</button>
-        <button class="glass brand-chip case" data-case="phn">PH Yencity Connect</button>
-        <button class="glass brand-chip case" data-case="predex">Predex Clothing</button>
-        <button class="glass brand-chip case" data-case="jjh">JJH Bakery</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="wrap">
-      <div class="about">
-        <div class="reveal">
-          <div class="sec-head" style="text-align:left;margin:0 0 10px"><div class="eyebrow">About me</div></div>
-          <h2>Ikemesit Emmanuel Akpan</h2>
-          <p>I'm Kerme, a multi-skilled creative based in Nigeria and working with clients worldwide. I edit videos, design motion graphics and brands, build websites, manage social media, and manage talent.</p>
-          <p>I care about one thing: making the people and brands I work with look premium, and helping that turn into real attention and real results.</p>
-          <div class="glass cv-box">
-            <div><h4 style="font-family:Outfit">My CV</h4><span style="color:var(--muted);font-size:.9rem">Experience, skills and tools</span></div>
-            <a href="cv.pdf" download class="btn btn-primary">Download CV ↓</a>
-          </div>
-        </div>
-        <div class="glass facts reveal">
-          <h4>Quick facts</h4>
-          <dl>
-            <dt>Based in</dt><dd>Nigeria</dd>
-            <dt>Works</dt><dd>Remote, worldwide clients</dd>
-            <dt>Time zone</dt><dd>WAT (UTC+1)</dd>
-            <dt>Role now</dt><dd>Head of Media &amp; Content, Xervices Technologies</dd>
-            <dt>Open to</dt><dd>Video editing, motion graphics, branding and design, social media, virtual assistant and AI roles</dd>
-            <dt>Contact</dt><dd><a href="https://wa.me/2347031102834" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:kermeiam@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ikemesit-akpan-6b4a34279" target="_blank" rel="noopener">LinkedIn</a></dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="exp-head reveal"><div class="eyebrow">Experience</div><h3>Where I've worked</h3></div>
-      <div class="timeline reveal">
-        <div class="glass tl-item">
-          <div class="tl-top"><h4>Head of Media &amp; Content</h4><span class="tl-date">2024 – Present</span></div>
-          <div class="tl-org">Xervices Technologies</div>
-          <ul>
-            <li>Run the company's media on every platform.</li>
-            <li>Plan and create the content and the strategy behind it.</li>
-            <li>Make motion graphics ads and explainer videos.</li>
-            <li>Manage the staff who support the media work.</li>
-          </ul>
-        </div>
-        <div class="glass tl-item">
-          <div class="tl-top"><h4>Blog Manager</h4><span class="tl-date">3 years</span></div>
-          <div class="tl-org">PH Yencity Connect</div>
-          <ul>
-            <li>Ran a Nigerian news, entertainment and gist page that grew to over 22,000 followers.</li>
-          </ul>
-        </div>
-        <div class="glass tl-item">
-          <div class="tl-top"><h4>Freelance Creative</h4><span class="tl-date">Ongoing</span></div>
-          <div class="tl-org">Kerme Social, my own creative studio</div>
-          <ul>
-            <li>Branding, graphics, video and content for small businesses.</li>
-            <li>Managed social media for Predex Clothing, JJH Bakery, Sirevant Services and others.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-head reveal"><div class="eyebrow">Tools</div><h3>What I work with</h3></div>
-      <div class="tools reveal">
-        <span>CapCut</span><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Figma</span><span>AI video tools</span>
-      </div>
-
-      <div class="exp-head reveal"><div class="eyebrow">Skills</div><h3>What I do</h3></div>
-      <div class="skills reveal">
-        <div class="glass skill"><h4>Video Editing</h4><span>Short &amp; long form</span></div>
-        <div class="glass skill"><h4>Motion Graphics</h4><span>Explainers &amp; ads</span></div>
-        <div class="glass skill"><h4>Brand Identity</h4><span>Logos to full systems</span></div>
-        <div class="glass skill"><h4>UI/UX Design</h4><span>Apps &amp; websites</span></div>
-        <div class="glass skill"><h4>Web Development</h4><span>Modern sites</span></div>
-        <div class="glass skill"><h4>Social Media</h4><span>Strategy &amp; growth</span></div>
-        <div class="glass skill"><h4>Content Creation</h4><span>For brands</span></div>
-        <div class="glass skill"><h4>Talent Management</h4><span>Artists &amp; musicians</span></div>
-        <div class="glass skill"><h4>AI Video &amp; Ads</h4><span>AI-made adverts</span></div>
-        <div class="glass skill"><h4>AI Automation</h4><span>Workflows &amp; agents</span></div>
-        <div class="glass skill"><h4>Photography</h4><span>Events, weddings, models</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cv-builder">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Free tool</div>
-        <h2>CV Builder</h2>
-        <p>Fill in your details, pick a style and download a clean, one-page CV as a PDF. It runs in your browser, so nothing you type is sent or stored on my side.</p>
-      </div>
-      <div class="cvb-grid reveal">
-        <div class="glass cvb-form" id="cvbForm">
+</style></head><body>
+<div class="wrap"><div class="info"><span>Nigeria, clients worldwide</span><span>kermeiam@gmail.com</span><b>Available for remote work</b></div>
+<header class="hero" id="home"><div class="top"><a class="me" href="#home"><img src="images/nav-logo.webp" alt="">Kermesocial</a><nav class="bar" aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#cv-builder">CV</a><a href="#contact">Contact</a></nav><a class="btn main" href="https://wa.me/2347031102834" target="_blank" rel="noopener">Let's talk<i class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a></div>
+<div class="txt"><h1>Hi, I'm Kerme. <span>I make brands look and feel premium.</span></h1><p>Video editor, motion graphics and brand designer, AI video creator, web developer and social media manager. I help creators, businesses and artists stand out with visuals people stop scrolling for.</p><div class="go"><a class="btn main" href="#work">See my work<i class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a><a class="btn ghost" href="cv.pdf" download>Download CV</a></div></div>
+<figure><video class="herovid" src="hero.mp4" poster="images/hero-poster.webp" autoplay muted loop playsinline aria-label="Kerme"></video></figure></header></div>
+<main><section id="work"><div class="wrap"><div class="sech"><h2>A few of my best</h2><div class="tabs" role="tablist" aria-label="Kinds of work"><button role="tab" class="on" aria-selected="true" data-p="p-ads">AI video ads</button><button role="tab" aria-selected="false" data-p="p-brands">Branding</button><button role="tab" aria-selected="false" data-p="p-fans">Fan edits</button><button role="tab" data-p="p-talking" hidden>Talking head</button><button role="tab" data-p="p-apps" hidden>Apps</button></div></div><div class="panel on" id="p-ads" role="tabpanel">
+<div class="row"><div class="ad card"><a class="media" data-yt="bhtQWMSIQlk" href="https://www.youtube.com/watch?v=bhtQWMSIQlk" target="_blank" rel="noopener" aria-label="Play the Electrician ad"><img src="images/ai-ads/electrician.webp" width="1120" height="630" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></a><div class="cap"><h3>Electrician</h3><p>AI video ad for Xervices</p></div></div><div class="ad card"><a class="media" data-yt="Hur_1WImiQk" href="https://www.youtube.com/watch?v=Hur_1WImiQk" target="_blank" rel="noopener" aria-label="Play the Make-up artist ad"><img src="images/ai-ads/makeup-artist.webp" width="1120" height="630" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></a><div class="cap"><h3>Make-up artist</h3><p>AI video ad for Xervices</p></div></div><div class="ad card"><a class="media" data-yt="pdztL0oGQFg" href="https://www.youtube.com/watch?v=pdztL0oGQFg" target="_blank" rel="noopener" aria-label="Play the Plumbing ad"><img src="images/ai-ads/plumbing.webp" width="1120" height="630" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></a><div class="cap"><h3>Plumbing</h3><p>AI video ad for Xervices</p></div></div></div><div class="more"><p>More AI ads are on my YouTube.</p><div class="acts"><a class="btn quiet" href="https://www.youtube.com/playlist?list=PLISDQN4WI8AM" target="_blank" rel="noopener">Watch all ads</a><a class="btn quiet" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20please%20send%20me%20more%20samples%20of%20your%20AI%20video%20ads" target="_blank" rel="noopener">Ask me for samples</a></div></div></div>
+<div class="panel" id="p-brands" role="tabpanel"><div class="row"><button class="bigb card" data-brand="orca"><span class="pic"><img src="brand-images/orca/signage.webp" alt="ORCA brand mockup"></span><span class="cap"><strong>ORCA</strong><span>Construction company</span></span></button><button class="bigb card" data-brand="oasis"><span class="pic"><img src="brand-images/oasis/sign.webp" alt="Oasis Place brand mockup"></span><span class="cap"><strong>Oasis Place</strong><span>Lounge, guesthouse and restaurant</span></span></button><button class="bigb card" data-brand="xervices"><span class="pic"><img src="brand-images/xervices/cards.webp" alt="Xervices brand mockup"></span><span class="cap"><strong>Xervices</strong><span>Home services app</span></span></button></div><div class="logos"><button data-brand="beyon" class=fill aria-label="BeyON, open the brand"><img src="brand-images/beyon/card.webp" alt=""></button><button data-brand="fudsure" class=fill aria-label="Fud Sure, open the brand"><img src="brand-images/fudsure/card.webp" alt=""></button><button data-brand="arcbase" aria-label="ArcBase Infinity Reality, open the brand"><img src="brand-images/arcbase/card.webp" alt=""></button><button data-brand="zerocode" aria-label="Zero Code, open the brand"><img src="brand-images/zerocode/card.webp" alt=""></button><button data-brand="kemesocial" aria-label="Kerme Social, open the brand"><img src="brand-images/kemesocial/card.webp" alt=""></button><button data-brand="sirevant">Sirevant Services</button></div><div class="more"><p>Tap any brand to see the idea, the colours and the mockups.</p><div class="acts"><a class="btn quiet" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20please%20send%20me%20more%20samples%20of%20your%20branding%20work" target="_blank" rel="noopener">Ask me for samples</a></div></div></div>
+<div class="panel" id="p-fans" role="tabpanel"><div class="row"><div class="fan card"><div class="media"><video data-src="videos/fan-edits/8.mp4" poster="videos/fan-edits/8.webp" muted loop playsinline preload="none" aria-label="Fan edit 8"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Sound for fan edit 8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="onn" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div></div><div class="fan card"><div class="media"><video data-src="videos/fan-edits/7.mp4" poster="videos/fan-edits/7.webp" muted loop playsinline preload="none" aria-label="Fan edit 7"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Sound for fan edit 7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="onn" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div></div><div class="fan card"><div class="media"><video data-src="videos/fan-edits/5.mp4" poster="videos/fan-edits/5.webp" muted loop playsinline preload="none" aria-label="Fan edit 5"></video><div class="ctl"><button type="button" class="snd" aria-pressed="false" aria-label="Sound for fan edit 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="onn" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="full" aria-label="Full screen, fan edit 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div></div></div><div class="more"><p>Player edits cut to phonk. Tap one for sound.</p><div class="acts"><a class="btn quiet" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20please%20send%20me%20more%20samples%20of%20your%20edits" target="_blank" rel="noopener">Ask me for samples</a></div></div></div>
+<!-- READY LATER: put the best 2 or 3 talking head videos here, then delete the word hidden on this panel's tab button -->
+<div class="panel" id="p-talking" role="tabpanel"><div class="row"></div></div>
+<!-- READY LATER: LockIN, Creator Streak, Content Auto-Pilot. Add a picture and a link to each, then delete the word hidden on the Apps tab button -->
+<div class="panel" id="p-apps" role="tabpanel"><div class="row"><div class="card" data-app="lockin"></div><div class="card" data-app="creator-streak"></div><div class="card" data-app="auto-pilot"></div></div></div>
+<div class="tiles"><div class="tile t1"><h3>22,000</h3><p>followers on PH Yencity Connect, the Nigerian news page I managed for three years.</p></div><div class="tile t2"><h3>Head of Media &amp; Content</h3><p>at Xervices Technologies, since 2024.</p></div><div class="tile t3"><h3>AI training &amp; evaluation</h3><p>I compare AI answers, score them and explain what is wrong and why. Practice projects.</p><a class="btn" href="ai-review-samples.pdf" target="_blank" rel="noopener">View samples</a></div></div></div></section>
+<section id="services"><div class="wrap"><div class="sech"><h2>What I can do for you</h2></div><div class="row"><div class="svc card"><h3>Video</h3><p>Video editing for short and long form, motion graphics, and AI video and ads.</p><ul><li>Video editing</li><li>Motion graphics</li><li>AI video and ads</li></ul><a class="btn quiet" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20please%20send%20me%20samples%20of%20your%20video%20work" target="_blank" rel="noopener">Ask me for samples</a></div><div class="svc card"><h3>Design</h3><p>Logos to full brand systems, and screens for apps and websites.</p><ul><li>Graphic design and branding</li><li>UI/UX and product design</li><li>Photography and shoots</li></ul><a class="btn quiet" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20please%20send%20me%20samples%20of%20your%20design%20work" target="_blank" rel="noopener">Ask me for samples</a></div><div class="svc card"><h3>Social</h3><p>Strategy, content and growth for brands, and management for artists.</p><ul><li>Social media management</li><li>Content creation</li><li>Talent management</li></ul><a class="btn quiet" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20please%20send%20me%20samples%20of%20your%20social%20work" target="_blank" rel="noopener">Ask me for samples</a></div><div class="svc card"><h3>Web and AI</h3><p>Modern websites, plus workflows and agents that do the repeat work.</p><ul><li>Web development</li><li>AI automation</li></ul><a class="btn quiet" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20please%20send%20me%20samples%20of%20your%20web%20and%20ai%20work" target="_blank" rel="noopener">Ask me for samples</a></div></div></div></section>
+<section id="about"><div class="wrap ab"><div class="l"><h2>Ikemesit Emmanuel Akpan</h2><p>I'm Kerme, a multi-skilled creative based in Nigeria and working with clients worldwide. I care about one thing: making the people and brands I work with look premium, and helping that turn into real attention and real results.</p><div class="chips"><span>CapCut</span><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Figma</span><span>AI video tools</span></div><div class="acts"><a class="btn blue" href="cv.pdf" download>Download my CV</a></div></div>
+<div><div class="job"><h3>Head of Media &amp; Content</h3><p class="when">Xervices Technologies, 2024 to now</p><p>I run the company's media on every platform, plan and create the content, make the motion graphics ads and explainers, and manage the staff who support the work.</p></div>
+<div class="job"><h3>Blog Manager</h3><p class="when">PH Yencity Connect, 3 years</p><p>I ran a Nigerian news, entertainment and gist page that grew to over 22,000 followers.</p></div>
+<div class="job"><h3>Freelance Creative</h3><p class="when">Kerme Social, ongoing</p><p>Branding, graphics, video and content for small businesses, plus social media for Predex Clothing, JJH Bakery, Sirevant Services and others.</p></div><h3 style="margin-top:22px;font-size:18px">Clients and pages</h3><div class="chips" style="margin-top:12px"><button data-case="phn">PH Yencity Connect</button><button data-case="predex">Predex Clothing</button><button data-case="jjh">JJH Bakery</button><button data-case="xervices">Xervices</button><button data-case="sirevant">Sirevant Services</button></div></div></div></section>
+<section id="cv-builder"><div class="wrap"><div class="box"><div class="head"><div><h2>Make your own CV, free</h2><p>Fill in your details, pick a style and download a clean one-page PDF. Nothing you type leaves your browser.</p></div><button class="btn main" id="cvOpen" aria-expanded="false">Open the CV builder</button></div>
+<div class="fold"><div class="cvb-grid"><div class="cvb-form" id="cvbForm">
           <h4>Style</h4>
           <div class="cvb-tpl" id="cvbTpl"><button data-t="modern" class="on">Modern</button><button data-t="classic">Classic</button><button data-t="minimal">Minimal</button></div>
           <div class="cvb-colors" id="cvbCols"></div>
           <h4>About you</h4>
-          <label>Full name</label><input id="f_name" placeholder="Your full name">
-          <label>Job title</label><input id="f_title" placeholder="e.g. Video Editor">
-          <div class="cvb-row"><div><label>Email</label><input id="f_email" placeholder="you@email.com"></div><div><label>Phone</label><input id="f_phone" placeholder="+234 ..."></div></div>
-          <div class="cvb-row"><div><label>Location</label><input id="f_loc" placeholder="City, Country"></div><div><label>Website / LinkedIn</label><input id="f_web" placeholder="link"></div></div>
-          <label>Short summary</label><textarea id="f_sum" placeholder="2 or 3 lines about what you do and what you are good at"></textarea>
+          <label for="f_name">Full name</label><input id="f_name" placeholder="Your full name">
+          <label for="f_title">Job title</label><input id="f_title" placeholder="e.g. Video Editor">
+          <div class="cvb-row"><div><label for="f_email">Email</label><input id="f_email" placeholder="you@email.com"></div><div><label for="f_phone">Phone</label><input id="f_phone" placeholder="+234 ..."></div></div>
+          <div class="cvb-row"><div><label for="f_loc">Location</label><input id="f_loc" placeholder="City, Country"></div><div><label for="f_web">Website / LinkedIn</label><input id="f_web" placeholder="link"></div></div>
+          <label for="f_sum">Short summary</label><textarea id="f_sum" placeholder="2 or 3 lines about what you do and what you are good at"></textarea>
           <h4>Experience</h4><div id="exp"></div><button class="cvb-add" data-add="exp">+ Add experience</button>
           <h4>Education</h4><div id="edu"></div><button class="cvb-add" data-add="edu">+ Add education</button>
           <h4>Skills</h4>
-          <label>Separate with commas</label><textarea id="f_skills" placeholder="Premiere Pro, After Effects, Photoshop, Figma"></textarea>
+          <label for="f_skills">Separate with commas</label><textarea id="f_skills" placeholder="Premiere Pro, After Effects, Photoshop, Figma"></textarea>
           <div class="cvb-actions">
-            <button class="btn btn-primary" id="cvbPrint">Download PDF</button>
-            <button class="btn btn-ghost" id="cvbClear">Clear all</button>
+            <button class="btn p" id="cvbPrint">Download PDF</button>
+            <button class="btn g" id="cvbClear">Clear all</button>
           </div>
           <p class="cvb-note">In the print window, choose "Save as PDF" and turn off "Headers and footers".</p>
-        </div>
-        <div class="cvb-side">
-          <div class="cvb-view" id="cvbView"><div class="cvb-scale" id="cvbScale"><div id="cvPaper" class="modern"></div></div></div>
-          <div class="glass" style="padding:18px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <span style="color:var(--muted);font-size:.9rem">Want your CV designed for you?</span>
-            <a class="btn btn-ghost" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20I%20want%20a%20professionally%20designed%20CV" target="_blank" rel="noopener">WhatsApp me</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact reveal">
-        <h2>Let's build something premium</h2>
-        <p>Got a project, a brand or a role in mind? Reach out. I reply fast.</p>
-        <div class="actions">
-          <!-- Replace 2347031102834 with your WhatsApp number (country code, no + or spaces) -->
-          <a href="https://wa.me/2347031102834" target="_blank" class="btn btn-primary">💬 WhatsApp me</a>
-          <a href="mailto:kermeiam@gmail.com" class="btn btn-ghost">✉ Email me</a>
-        </div>
-        <div class="socials">
-          <a href="https://www.instagram.com/kermesocial" target="_blank">Instagram</a>
-          <a href="https://www.tiktok.com/@lifeofkerme" target="_blank">TikTok</a>
-          <a href="https://www.youtube.com/@videoeditingschoolwithkerme" target="_blank">YouTube</a>
-          <a href="https://www.linkedin.com/in/ikemesit-akpan-6b4a34279" target="_blank">LinkedIn</a>
-          <a href="https://github.com/Kermesocial" target="_blank">GitHub</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" onclick="if(event.target===this)closeCase()">
-  <div class="modal-box glass">
-    <button class="modal-x" onclick="closeCase()" aria-label="Close">✕</button>
-    <div class="tag" id="m-tag"></div>
-    <h3 id="m-title"></h3>
-    <div id="m-body"></div>
-  </div>
-</div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image">
-  <button class="lb-x" id="lb-x" aria-label="Close image">✕</button>
-  <button class="lb-nav" id="lb-prev" aria-label="Previous image">‹</button>
-  <img id="lb-img" alt="">
-  <button class="lb-nav" id="lb-next" aria-label="Next image">›</button>
-  <p id="lb-cap"></p>
-</div>
-<footer>© <span id="yr"></span> Kermesocial · Ikemesit Emmanuel Akpan</footer>
-<a href="https://wa.me/2347031102834" target="_blank" class="wa-float" aria-label="WhatsApp">💬</a>
-
+        </div><div class="cvb-side"><div class="cvb-view" id="cvbView"><div class="cvb-scale" id="cvbScale"><div id="cvPaper" class="modern"></div></div></div><div class="more want"><p>Want your CV designed for you?</p><a class="btn quiet" href="https://wa.me/2347031102834?text=Hi%20Kerme%2C%20I%20want%20a%20professionally%20designed%20CV" target="_blank" rel="noopener">WhatsApp me</a></div></div></div></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="end"><h2>Let's build something premium</h2><p>Got a project, a brand or a role in mind? Reach out. I reply fast.</p><div class="go"><a class="btn main" href="https://wa.me/2347031102834" target="_blank" rel="noopener">WhatsApp me<i class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a><a class="btn ghost" href="mailto:kermeiam@gmail.com">kermeiam@gmail.com</a></div><div class="soc"><a href="https://www.instagram.com/kermesocial" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@lifeofkerme" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@videoeditingschoolwithkerme" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/ikemesit-akpan-6b4a34279" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Kermesocial" target="_blank" rel="noopener">GitHub</a></div><small>© <span class="yr"></span> Kermesocial, Ikemesit Emmanuel Akpan</small></div></div></section></main>
+<nav class="bar phone" aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#cv-builder">CV</a><a href="#contact">Contact</a></nav>
+<dialog id="pop" aria-labelledby="popT"><button class="x" aria-label="Close">✕</button><div class="in"><h3 id="popT"></h3><div id="popB"></div></div></dialog>
 <script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    document.getElementById(t.dataset.tab).classList.add('active');
-  }));
-  // AI ads: YouTube loads only after a tap, one ad at a time.
-  const stopAds=()=>document.querySelectorAll('.ad iframe').forEach(f=>{f.previousElementSibling.style.visibility='';f.remove()});
-  document.querySelectorAll('.ad button').forEach(b=>b.addEventListener('click',()=>{
-    stopAds();fans.forEach(v=>fanSound(v,false));
-    const f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+b.closest('.ad').dataset.yt+'?autoplay=1&playsinline=1&rel=0';
-    f.title=b.getAttribute('aria-label').replace('Play ','');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
-    b.style.visibility='hidden';b.after(f);
-  }));
-  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',stopAds));
-  // Fan edits: each video loads and plays (silently) only while it is on screen.
-  const fans=[...document.querySelectorAll('.fan video')];
-  const fanSound=(v,on)=>{
-    if(on){stopAds();fans.forEach(o=>{if(o!==v)fanSound(o,false)})}
-    v.muted=!on;
-    const b=v.parentNode.querySelector('.snd');
-    b.setAttribute('aria-pressed',on);
-    b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/sound (on|off)/,'sound '+(on?'off':'on')));
-  };
-  const fanPlay=v=>{if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.catch(()=>{})};
-  const fanCover=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.poster=e.target.dataset.poster;fanCover.unobserve(e.target)}}),{rootMargin:'500px'});
-  const fanView=new IntersectionObserver(es=>es.forEach(e=>{
-    const v=e.target;
-    if(e.isIntersecting)fanPlay(v);
-    else if(document.fullscreenElement!==v.parentNode){v.pause();fanSound(v,false)}
-  }),{threshold:.3});
-  fans.forEach(v=>{
-    fanCover.observe(v);fanView.observe(v);
-    const snd=()=>{fanSound(v,v.muted);fanPlay(v)};
-    v.onclick=snd;
-    v.parentNode.querySelector('.snd').onclick=snd;
-    v.parentNode.querySelector('.full').onclick=()=>{
-      const c=v.parentNode;fanPlay(v);
-      if(document.fullscreenElement)document.exitFullscreen();
-      else if(c.requestFullscreen)c.requestFullscreen().catch(()=>{});
-      else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
-    };
-  });
-  document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => document.getElementById('nav').classList.remove('open')));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), {threshold: .12});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Case studies. Fill the empty fields with real details only.
-  const CASES={
+{
+const CASES={
     xervices:{tag:"Branding · Motion · Social",title:"Xervices Technologies",body:"<p>Home services app connecting customers with vetted local artisans.</p><dl><dt>What I did</dt><dd>Full brand identity, a 3D animation and motion graphics ad, a how-it-works explainer, and premium social media content strategy.</dd></dl>"},
     sirevant:{tag:"Branding · Social",title:"Sirevant Services",body:"<dl><dt>What I did</dt><dd>Brand identity and social media management.</dd></dl>"},
     zerocode:{tag:"Branding",title:"Zero Code",body:"<dl><dt>What I did</dt><dd>Brand identity.</dd></dl>"},
@@ -689,17 +195,7 @@
     predex:{tag:"Social Media Management",title:"Predex Clothing",body:"<dl><dt>What I did</dt><dd>Managed the brand's social media (past client).</dd></dl>"},
     jjh:{tag:"Social Media Management",title:"JJH Bakery",body:"<dl><dt>What I did</dt><dd>Managed the brand's social media (past client).</dd></dl>"}
   };
-  function openCase(k){const c=CASES[k];if(!c)return;
-    document.querySelector('.modal-box').classList.remove('wide');document.getElementById('m-tag').textContent=c.tag;
-    document.getElementById('m-title').textContent=c.title;
-    document.getElementById('m-body').innerHTML=c.body+(BRANDS[k]?'<div class="g-end"><button class="btn btn-ghost" data-next="'+k+'">See the brand →</button></div>':'');
-    showModal();}
-  function closeCase(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true});}
-  document.querySelectorAll('.case').forEach(b=>b.addEventListener('click',()=>openCase(b.dataset.case)));
-  
-  // Brand packages. "wanted" and "got" come from Kerme; "pack" is an optional full brand board (it appears by itself once the file exists).
-  // "shots" are the mockups: [file, caption, width, height].
-  const BRANDS={
+const BRANDS={
     orca:{name:"ORCA",idea:"A construction company. The identity needed to feel solid, precise and trustworthy, with a symbol strong enough to stand alone on a building, a site hoarding, a helmet or a sign, even without the name.",design:"The symbol is four identical curved shapes arranged around a centre point, forming a circle that feels like motion, unity and four parts working as one, like a team on a building site. It also recalls the precision of engineering parts. Every curve and angle was drawn on a precise construction grid, and the wordmark uses rounded, blocky capitals that echo the soft corners of the symbol. A clear-space system keeps the logo breathing room wherever it appears. Warm terracotta, the colour of brick and clay, on soft off-white makes it feel grounded in building materials while staying premium and approachable.",got:"Logo symbol, wordmark, construction grid, clear-space rules and signage application.",logo:"brand-images/orca/logo.webp",font:"Gotham",colors:[["#D36035", "Chilean Fire"], ["#151515", "Matt Black"], ["#F5F5F5", "White Smoke"]],shots:[["brand-images/orca/signage.webp", "Building signage", 1200, 862], ["brand-images/orca/clear-space.webp", "Clear space system", 1200, 879], ["brand-images/orca/grid.webp", "Construction grid", 1139, 745], ["brand-images/orca/symbol.webp", "The symbol on its own", 1200, 867], ["brand-images/orca/cards.webp", "Business cards", 1200, 901], ["brand-images/orca/stationery.webp", "Stationery set", 1200, 757]]},
     fudsure:{name:"Fud Sure",idea:"A food delivery service run by a chef. The brand needed to make people hungry at first glance and feel warm, homely and dependable.",design:"The wordmark spells \"Fud\" the way people say it, and hides a cooking spatula in the letters, with rising steam above, so it reads as hot, fresh food the moment you see it. Warm orange is the main colour because it sparks appetite and energy, set against off-white with a speckled, natural paper texture. Diagonal photo frames on the business cards give the layout movement, like plates being served.",got:"Logo, business cards and brand applications.",logo:"brand-images/fudsure/logo.webp",font:"Gotham",colors:[["#FF914B", "Orange"], ["#000000", "Black"], ["#FFFFFF", "White"]],shots:[["brand-images/fudsure/cards.webp", "Business cards", 1200, 889], ["brand-images/fudsure/card-pen.webp", "Textured cards", 1200, 1164], ["brand-images/fudsure/bags.webp", "Delivery bags", 1200, 1033], ["brand-images/fudsure/tshirt.webp", "Team T-shirt", 1200, 843], ["brand-images/fudsure/menu.webp", "Menu", 844, 1200], ["brand-images/fudsure/stationery.webp", "Stationery set", 971, 1200]]},
     beyon:{name:"BeyON · Beyond Oil Nigeria",idea:"Beyond Oil Nigeria, shortened to BeyON, with the tagline \"Telling the Nigerian story\". The name points to a Nigeria bigger than its oil, and the identity needed to feel proudly Nigerian, confident and established.",design:"A bold, friendly wordmark where the capital O and N make the short name read as \"Beyond\" at a glance. Deep green, a nod to the Nigerian flag, is paired with warm gold and clean white for a premium, trustworthy feel. An organic flowing pattern runs through the backgrounds and stationery to give the brand texture and rhythm.",got:"Brand identity, letterhead, business cards and digital brand applications.",logo:"brand-images/beyon/logo.webp",font:"DM Sans",colors:[["#033E35", "Deep green"], ["#C9AA79", "Gold"], ["#FFFFFF", "White"], ["#000000", "Black"]],shots:[["brand-images/beyon/cards.webp", "Business cards", 1200, 1035], ["brand-images/beyon/stationery.webp", "Letterhead, cards and phone", 1200, 1035], ["brand-images/beyon/notebook.webp", "Notebook", 1200, 635], ["brand-images/beyon/umbrella.webp", "Umbrella", 1200, 669], ["brand-images/beyon/robe.webp", "Robe", 1200, 629], ["brand-images/beyon/slippers.webp", "Slippers", 1200, 870]]},
@@ -710,50 +206,40 @@
     zerocode:{name:"Zero Code",idea:"A tech school that teaches people in-demand tech skills without writing code. The name says it all: zero code. The identity had to feel modern and smart, but simple and welcoming for beginners, and look just as strong on a business card as on a classroom wall or branded team wear.",design:"The mark merges two letters into one: the Z for Zero and the C for Code lock together into a single geometric symbol, so the whole name lives in one shape. It is strictly black and white, with wide-spaced capitals in the wordmark, which keeps it clean, confident and easy to repeat as a pattern. The identity was carried onto business cards, signage in a real space, and branded workwear.",got:"Logo, brand pattern, stationery, signage and branded workwear.",logo:"brand-images/zerocode/logo.webp",font:"Gotham",colors:[["#000000", "Black"], ["#747474", "Grey"], ["#FFFFFF", "White"]],shots:[["brand-images/zerocode/cards-marble.webp", "Business cards", 1200, 1164], ["brand-images/zerocode/interior.webp", "Signage in the space", 1200, 1118], ["brand-images/zerocode/phone-cards.webp", "Cards and phone", 1200, 951], ["brand-images/zerocode/hoodie.webp", "Workwear", 985, 1200], ["brand-images/zerocode/cards.webp", "Card, front and back", 984, 1200], ["brand-images/zerocode/website.webp", "Website", 815, 441]]},
     kemesocial:{name:"Kerme Social",idea:"My own creative studio for branding, graphics and content. The identity had to feel sharp, modern and confident, and work just as well as a tiny social media avatar as on a big screen.",design:"An angular monogram built from hexagon halves and cut through by one bold diagonal stroke, which gives it a sense of motion and precision. It is pure white on black: no colour to lean on, so it stays bold, timeless and easy to place on any photo or video. The wordmark is set in clean, heavy capitals, with the three services, Branding, Graphics and Content, spelled out underneath.",pack:"brand-packs/kemesocial.jpg",colors:[["#FFFFFF", "White"], ["#000000", "Black"]]}
   };
-  const $id=i=>document.getElementById(i), box=document.querySelector('.modal-box');
-  let shots=[], shotAt=0, lastFocus=null;
-  function openBrand(k){const b=BRANDS[k];if(!b)return;
-    const keys=[...document.querySelectorAll('.bcase')].map(c=>c.dataset.brand), next=keys[(keys.indexOf(k)+1)%keys.length];
-    const face=document.querySelector('.bcase[data-brand="'+k+'"] .logo-face');
-    shots=(b.shots||[]).slice();
-    const sec=(h,x)=>'<section class="g-sec"><h4>'+h+'</h4>'+x+'</section>';
-    const fig=(s,i)=>'<button class="g-shot" data-i="'+i+'" aria-label="Enlarge: '+s[1]+'"><img src="'+s[0]+'" alt="'+b.name+': '+s[1]+'"'+(s[2]?' width="'+s[2]+'" height="'+s[3]+'"':'')+' loading="lazy"><span>'+s[1]+'</span></button>';
-    let body='<div class="g-logo'+(b.logo?'':' plain')+'">'+(b.logo?'<img src="'+b.logo+'" alt="'+b.name+' logo">':face.innerHTML.replace('loading="lazy"',''))+'</div>';
-    if(b.idea)body+=sec('The idea','<p>'+b.idea+'</p>');
-    if(b.design)body+=sec('The design','<p>'+b.design+'</p>');
-    if(b.got)body+=sec('What I delivered','<p>'+b.got+'</p>');
-    if(b.colors)body+=sec(b.font?'Colours and font':'Colours','<div class="g-cols">'+b.colors.map(c=>'<div class="g-col"><i style="background:'+c[0]+'"></i><b>'+c[1]+'</b><small>'+c[0]+'</small></div>').join('')+'</div>'+(b.font?'<p class="g-font"><b>Aa</b> '+b.font+'</p>':''));
-    if(shots.length)body+=sec('Mockups','<div class="g-grid">'+shots.map(fig).join('')+'</div>');
-    if(b.pack){shots.push([b.pack,'Brand board']);body+='<section class="g-sec g-pack" hidden><h4>Brand board</h4>'+fig(shots[shots.length-1],shots.length-1).replace(' loading="lazy"','')+'</section>';}
-    body+='<div class="g-end"><button class="btn btn-ghost" data-next="'+next+'">Next brand: '+BRANDS[next].name+' →</button></div>';
-    $id('m-tag').textContent='Branding'; $id('m-title').textContent=b.name; $id('m-body').innerHTML=body;
-    const pk=document.querySelector('.g-pack');
-    if(pk){const im=pk.querySelector('img'),mine=shots;im.onload=()=>{pk.hidden=false};im.onerror=()=>{pk.remove();mine.pop()};if(im.complete&&im.naturalWidth)pk.hidden=false;}
-    box.classList.add('wide'); showModal();}
-  function showModal(){if(!$id('modal').classList.contains('open'))lastFocus=document.activeElement;
-    $id('modal').classList.add('open');document.body.style.overflow='hidden';box.scrollTop=0;box.querySelector('.modal-x').focus({preventScroll:true});}
-  $id('m-body').addEventListener('click',e=>{
-    const s=e.target.closest('.g-shot'),n=e.target.closest('[data-next]');
-    if(s)openShot(+s.dataset.i); if(n)openBrand(n.dataset.next);});
-  function openShot(i){shotAt=(i+shots.length)%shots.length;const s=shots[shotAt];
-    $id('lb-img').src=s[0];$id('lb-img').alt=s[1];$id('lb-cap').textContent=s[1]+' · '+(shotAt+1)+' / '+shots.length;
-    document.querySelectorAll('.lb-nav').forEach(b=>b.hidden=shots.length<2);
-    if(!$id('lb').classList.contains('open')){$id('lb').classList.add('open');$id('lb-x').focus();}}
-  function closeShot(){$id('lb').classList.remove('open');const s=document.querySelector('.g-shot[data-i="'+shotAt+'"]');if(s)s.focus();}
-  $id('lb-x').onclick=closeShot;$id('lb-prev').onclick=()=>openShot(shotAt-1);$id('lb-next').onclick=()=>openShot(shotAt+1);
-  $id('lb').addEventListener('click',e=>{if(e.target===$id('lb'))closeShot()});
-  let tx=null;$id('lb').addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
-  $id('lb').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50&&shots.length>1)openShot(shotAt+(d<0?1:-1))});
-  document.querySelectorAll('.bcase').forEach(b=>b.addEventListener('click',()=>openBrand(b.dataset.brand)));
-  document.addEventListener('keydown',e=>{
-    const lb=$id('lb').classList.contains('open'), open=$id('modal').classList.contains('open'); if(!open)return;
-    if(e.key==='Escape')lb?closeShot():closeCase();
-    else if(lb&&shots.length>1&&e.key==='ArrowRight')openShot(shotAt+1);
-    else if(lb&&shots.length>1&&e.key==='ArrowLeft')openShot(shotAt-1);
-    else if(e.key==='Tab'){const f=[...(lb?$id('lb'):box).querySelectorAll('button,a')].filter(x=>x.offsetParent!==null);if(!f.length)return;
-      const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
-  });
-
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$$('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+/* work tabs */
+const stopAds=()=>$$('.ad iframe').forEach(f=>f.remove());
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$$('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));stopAds();b.scrollIntoView({block:'nearest',inline:'center'})});
+/* AI ads play on the page. In a preview, where YouTube can't load inside, the link opens YouTube instead. */
+const live=/github\.io$|^localhost$/.test(location.hostname);
+$$('[data-yt]').forEach(a=>a.onclick=e=>{if(!live)return;e.preventDefault();stopAds();fans.forEach(v=>sound(v,false));const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&playsinline=1&rel=0';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';a.append(f)});
+/* fan edits play silently only while on screen */
+const fans=$$('.fan video');
+const sound=(v,on)=>{if(on)fans.forEach(o=>o!==v&&sound(o,false));v.muted=!on;$('.snd',v.parentNode).setAttribute('aria-pressed',on)};
+const go=v=>{if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})};
+const seen=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:i})=>{if(i)go(v);else if(document.fullscreenElement!==v.parentNode){v.pause();sound(v,false)}}),{threshold:.35});
+fans.forEach(v=>{seen.observe(v);const t=()=>{sound(v,v.muted);go(v)};v.onclick=t;$('.snd',v.parentNode).onclick=t;$('.full',v.parentNode).onclick=()=>{const c=v.parentNode;go(v);if(document.fullscreenElement)document.exitFullscreen();else if(c.requestFullscreen)c.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}});
+/* hero video respects reduced motion */
+$$('.herovid').forEach(v=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{})});
+/* brand and client pop-ups */
+const pop=$('#pop'),order=['orca','oasis','xervices','beyon','fudsure','arcbase','zerocode','kemesocial','sirevant'];
+const show=(t,h)=>{$('#popT').textContent=t;$('#popB').innerHTML=h;if(!pop.open)pop.showModal();pop.scrollTop=0};
+const brand=k=>{const b=BRANDS[k],n=order[(order.indexOf(k)+1)%order.length],sec=(h,x)=>'<h4>'+h+'</h4>'+x;let h='';
+if(b.logo)h+='<img class="glogo" src="'+b.logo+'" alt="'+b.name+' logo">';
+if(b.idea)h+=sec('The idea','<p>'+b.idea+'</p>');if(b.design)h+=sec('The design','<p>'+b.design+'</p>');if(b.got)h+=sec('What I delivered','<p>'+b.got+'</p>');
+if(b.colors)h+=sec('Colours','<div class="cols">'+b.colors.map(c=>'<div><i style="background:'+c[0]+'"></i><b>'+c[1]+'</b><small>'+c[0]+'</small></div>').join('')+'</div>'+(b.font?'<p style="margin-top:12px">Font: '+b.font+'</p>':''));
+if(b.shots)h+=sec('Mockups','<div class="shots">'+b.shots.map(s=>'<figure><img loading="lazy" src="'+s[0]+'" width="'+s[2]+'" height="'+s[3]+'" alt="'+b.name+': '+s[1]+'"><figcaption>'+s[1]+'</figcaption></figure>').join('')+'</div>');
+if(k==='xervices')h+=sec('Brand board','<img class="glogo" loading="lazy" src="brand-packs/xervices.jpg" alt="Xervices brand board">');
+show(b.name,h+'<button class="btn nextb" data-brand="'+n+'">Next brand: '+BRANDS[n].name+'</button>')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-brand]'),c=e.target.closest('[data-case]');if(b)brand(b.dataset.brand);if(c)show(CASES[c.dataset.case].title,CASES[c.dataset.case].body)});
+$('.x',pop).onclick=()=>pop.close();pop.onclick=e=>{if(e.target===pop)pop.close()};
+/* CV builder opens in place */
+$('#cvOpen').onclick=e=>{const o=$('#cv-builder').classList.toggle('open');e.currentTarget.textContent=o?'Close the CV builder':'Open the CV builder';e.currentTarget.setAttribute('aria-expanded',o);dispatchEvent(new Event('resize'))};
+/* bottom bar shows where you are */
+const links=$$('.bar a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>spy.observe(s));
+}
 /* CV builder */
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -805,5 +291,4 @@
   lists();render();
 })();
 </script>
-</body>
-</html>
+</body></html>
